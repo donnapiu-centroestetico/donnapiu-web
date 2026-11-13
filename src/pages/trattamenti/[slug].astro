@@ -19,13 +19,12 @@ const schema = [
 ---
 <Base title={cat.titoloSeo} description={cat.descSeo} immagine={cat.foto} waMsg={msg} schema={schema}>
   <section class="cima">
-    <Molecole seme={cat.slug.length * 5} style="width:44rem;right:-12rem;top:-8rem" />
+    <Molecole seme={cat.slug.length * 5} tela={{ w: 560, h: 170, rx: 0.85, ry: 0.55 }} nodi={14} class="molecole--cima" />
     <div class="wrap" style="position:relative">
-      <p class="briciole"><a href="/">Home</a><span>/</span><a href="/trattamenti/">Trattamenti</a><span>/</span><span>{cat.nome}</span></p>
+      {/* ponytail: briciole nascoste per ora, basta togliere il commento. <p class="briciole"><a href="/">Home</a><span>/</span><a href="/trattamenti/">Trattamenti</a><span>/</span><span>{cat.nome}</span></p> */}
       <div class="cima__grid">
         <div>
-          <p class="eyebrow">{cat.breve}</p>
-          <h1 style="margin-top:1rem">{cat.nome}</h1>
+          <h1>{cat.nome}</h1>
           <p class="lead">{cat.claim}</p>
           <div class="azioni" style="margin-top:2rem">
             <a class="btn" href="#listino">Vedi i prezzi</a>

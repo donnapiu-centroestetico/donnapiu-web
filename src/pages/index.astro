@@ -11,23 +11,25 @@ const nastro = [...categorie.map((c) => c.nome), 'Sposa', 'Gift card'];
 ---
 <Base title="Donna Più | Centro estetico a Baranzate · partner Comfort Zone">
   <section class="hero">
-    <Molecole seme={3} nodi={11} style="width:min(60rem,95vw);right:-12rem;top:-6rem" />
+    <Molecole seme={11} nodi={12} tela={{ w: 480, h: 220, rx: 0.8, ry: 0.6 }} class="molecole--hero-sx" />
+    <Molecole seme={4} nodi={6} tela={{ w: 360, h: 200, rx: 0.7, ry: 0.6 }} class="molecole--hero-dx" />
     <div class="wrap hero__grid">
       <div>
-        <p class="eyebrow">Centro estetico · Baranzate (MI)</p>
+        <Molecole seme={6} nodi={20} tela={{ w: 720, h: 180, rx: 0.8, ry: 0.5 }} class="molecole--hero" />
         <h1 class="display">
           <span class="sr-only">Donna Più, centro estetico a Baranzate: </span>Più
-          <span class="gira" data-parole={parole.join('|')}><span>{parole[0]}</span></span>
+          <span class="sr-only">{parole[0]}</span>
+          <span class="gira" aria-hidden="true">{parole.map((p, i) => <span class={i ? undefined : 'on'}>{p}</span>)}</span>
         </h1>
         <p class="lead">Viso, corpo, laser e rituali Comfort Zone a due passi da Milano. Da oltre trent’anni ci prendiamo cura di te come si fa in famiglia.</p>
-        <div class="azioni" style="margin-block:2rem 1.25rem">
+        <div class="azioni" style="margin-top:2rem">
           <Wa msg={messaggi.generico} />
           <a class="btn btn--ghost" href="/trattamenti/">Trattamenti e prezzi</a>
         </div>
-        <p class="stato muted">Lun 15–19:30 · Mar–Ven 9–19:30 · Sab 8–14</p>
+        <p class="frase" data-frase>Scrivici quando vuoi: ti rispondiamo tra un trattamento e l’altro.</p>
       </div>
       <div class="hero__foto">
-        <Foto nome="viso-massaggio" alt="Massaggio viso in cabina da Donna Più" class="r-ritratto" priorita sizes="(min-width: 900px) 36vw, 80vw" />
+        <Foto nome="viso-massaggio-2" alt="Un’estetista di Donna Più durante un massaggio viso in cabina" class="r-ritratto" priorita sizes="(min-width: 900px) 36vw, 80vw" />
         <Foto nome="campane" alt="Campana tibetana usata nei rituali" class="r-quadro" sizes="(min-width: 900px) 18vw, 40vw" priorita />
       </div>
     </div>
@@ -128,8 +130,9 @@ const nastro = [...categorie.map((c) => c.nome), 'Sposa', 'Gift card'];
       <div class="voci-clienti">
         {recensioni.map((r) => (
           <blockquote class="recensione reveal">
+            <span class="stelle" role="img" aria-label="5 stelle su 5">★★★★★</span>
             <p>“{r.testo}”</p>
-            <footer><cite style="font-style:normal">{r.autore}</cite><span aria-label="5 stelle su 5">★★★★★</span></footer>
+            <footer><cite style="font-style:normal">{r.autore}</cite></footer>
           </blockquote>
         ))}
       </div>

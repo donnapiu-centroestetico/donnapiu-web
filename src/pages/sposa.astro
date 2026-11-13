@@ -15,13 +15,12 @@ const tappe = [
 ---
 <Base title="Trucco sposa e percorso pre-matrimonio" description="Trucco sposa a Baranzate da € 150, prova trucco e percorso viso e corpo per arrivare al matrimonio al meglio. Chiedi disponibilità per la tua data su WhatsApp." immagine="trucco" waMsg={messaggi.sposa}>
   <section class="cima">
-    <Molecole seme={13} style="width:44rem;right:-12rem;top:-8rem" />
+    <Molecole seme={13} tela={{ w: 560, h: 170, rx: 0.85, ry: 0.55 }} nodi={14} class="molecole--cima" />
     <div class="wrap" style="position:relative">
-      <p class="briciole"><a href="/">Home</a><span>/</span><span>Sposa</span></p>
+      {/* ponytail: briciole nascoste per ora, basta togliere il commento. <p class="briciole"><a href="/">Home</a><span>/</span><span>Sposa</span></p> */}
       <div class="cima__grid">
         <div>
-          <p class="eyebrow">Matrimonio</p>
-          <h1 style="margin-top:1rem">Il giorno più bello, tu al naturale</h1>
+          <h1>Il giorno più bello, tu al naturale</h1>
           <p class="lead">Un trucco che ti somiglia e un percorso per arrivarci con la pelle al meglio. Ci pensiamo noi, passo dopo passo.</p>
           <div class="azioni" style="margin-top:2rem">
             <Wa msg={messaggi.sposa}>Chiedi disponibilità</Wa>

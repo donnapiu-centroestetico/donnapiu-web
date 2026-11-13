@@ -8,11 +8,10 @@ import { site, messaggi } from '../data/site';
 <Base title="Contatti, orari e come arrivare" description="Donna Più centro estetico: Via Conciliazione 1, Baranzate (MI). WhatsApp 389 446 2994, telefono 02 356 1007. Orari di apertura e indicazioni stradali." immagine="ingresso">
   <section class="cima" style="padding-bottom:var(--section)">
     <div class="wrap">
-      <p class="briciole"><a href="/">Home</a><span>/</span><span>Contatti</span></p>
-      <div class="cima__grid">
+      {/* ponytail: briciole nascoste per ora, basta togliere il commento. <p class="briciole"><a href="/">Home</a><span>/</span><span>Contatti</span></p> */}
+      <div class="cima__grid" style="align-items:start">
         <div>
-          <p class="eyebrow">Contatti</p>
-          <h1 style="margin-block:1rem 1.25rem">Scrivici, rispondiamo noi</h1>
+          <h1 style="margin-bottom:1.25rem">Scrivici, rispondiamo noi</h1>
           <p class="lead muted">Il modo più veloce per prenotare è WhatsApp: ti rispondiamo tra un trattamento e l’altro, di solito in giornata.</p>
           <p class="stato" style="margin-top:1.5rem">Orari di apertura</p>
           <dl style="margin-top:2.5rem;display:grid;gap:1.5rem;border-top:2px solid var(--ink);padding-top:1.5rem">
@@ -23,9 +22,9 @@ import { site, messaggi } from '../data/site';
           </dl>
           <div class="azioni" style="margin-top:2rem"><Wa msg={messaggi.generico} /><a class="btn btn--ghost" href={site.mappa} target="_blank" rel="noopener">Indicazioni</a></div>
         </div>
-        <Foto nome="esterno" alt="La vetrina di Donna Più con l’insegna, al numero 1 di via Conciliazione" class="r-quadro" priorita sizes="(min-width: 900px) 36vw, 92vw" />
+        <Foto nome="ingresso" alt="La porta di Donna Più in via Conciliazione 1, vista dal marciapiede" class="r-ritratto" priorita sizes="(min-width: 900px) 36vw, 92vw" />
       </div>
     </div>
   </section>
-  <Visita titolo="Orari" />
+  <Visita titolo="Orari" foto="reception" />
 </Base>

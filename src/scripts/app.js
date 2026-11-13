@@ -43,7 +43,7 @@ document.addEventListener('click', (e) => {
 addEventListener('pointermove', (e) => {
   const r = document.documentElement.style;
   r.setProperty('--px', e.clientX); r.setProperty('--py', e.clientY);
-  r.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * -30).toFixed(1)); r.setProperty('--my', ((e.clientY / innerHeight - 0.5) * -30).toFixed(1));
+  r.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * -8).toFixed(1)); r.setProperty('--my', ((e.clientY / innerHeight - 0.5) * -8).toFixed(1));
   r.setProperty('--rx', ((e.clientX / innerWidth - 0.5) * 14).toFixed(1)); r.setProperty('--ry', ((e.clientY / innerHeight - 0.5) * -10).toFixed(1));
 }, { passive: true });
 
@@ -70,25 +70,61 @@ function gift() {
   document.querySelector('[data-gift-wa]').dataset.wa = `Ciao Donna Più! Vorrei regalare una gift card: ${valore}${per ? `, per ${per}` : ''}. Come posso ritirarla?`;
 }
 
-// Parola che ruota nell'hero.
+// Parola che ruota nell'hero. Due tempi che non si sovrappongono mai (verificato fotogramma per fotogramma):
+// 1) la parola esce tutta insieme, sale appena e sfuma; 2) solo dopo la nuova entra lettera per lettera con uno sfalsamento corto.
 let giro;
+const ESCE = { durata: 420, salita: '-0.06em' }, ENTRA = { attesa: 440, durata: 760, passo: 24, discesa: '0.14em' };
 function gira() {
-  clearInterval(giro);
+  clearTimeout(giro);
   const el = document.querySelector('.gira'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const parole = el.dataset.parole.split('|'); let i = 0;
-  giro = setInterval(() => { i = (i + 1) % parole.length; el.innerHTML = `<span>${parole[i]}</span>`; }, 2400);
+  const parole = [...el.children];
+  parole.forEach((p) => { p.innerHTML = [...p.textContent].map((c) => `<span>${c}</span>`).join(''); });
+  let i = 0;
+  const cambia = () => {
+    const via = parole[i], on = parole[(i = (i + 1) % parole.length)];
+    via.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${ESCE.salita})` }],
+      { duration: ESCE.durata, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' })
+      .finished.then((a) => { via.classList.remove('on'); a.cancel(); });
+    on.classList.add('on');
+    [...on.children].forEach((l, k) => l.animate(
+      [{ opacity: 0, transform: `translateY(${ENTRA.discesa})` }, { opacity: 1, transform: 'none' }],
+      { duration: ENTRA.durata, delay: ENTRA.attesa + k * ENTRA.passo, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
+    giro = setTimeout(cambia, 4200);
+  };
+  giro = setTimeout(cambia, 3200);
 }
 
-// "Aperto ora" calcolato sull'orario di Milano.
+// Nastro: al passaggio del mouse rallenta fino a fermarsi e riparte piano (play-state non ha easing).
+addEventListener('pointerover', (e) => frena(e, 0)); addEventListener('pointerout', (e) => frena(e, 1));
+function frena(e, meta) {
+  const n = e.target.closest?.('.nastro'); if (!n || n.contains(e.relatedTarget)) return;
+  const a = n.firstElementChild.getAnimations()[0]; if (!a) return;
+  cancelAnimationFrame(n._f);
+  const passo = () => { a.playbackRate += (meta - a.playbackRate) * 0.05; if (Math.abs(meta - a.playbackRate) > 0.01) n._f = requestAnimationFrame(passo); else a.playbackRate = meta; };
+  passo();
+}
+
+// Orari calcolati sull'ora di Milano: badge nelle sezioni orari, frase sotto i bottoni dell'hero.
 function stato() {
   const o = window.__orari; if (!o) return;
   const ora = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Rome' }));
   const g = ora.getDay(), min = ora.getHours() * 60 + ora.getMinutes(), m = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
-  const [apre, chiude] = o[g], aperto = apre && min >= m(apre) && min < m(chiude);
-  let testo = aperto ? `Aperto ora · fino alle ${chiude}` : 'Chiuso ora';
-  if (!aperto) for (let k = 0; k < 7; k++) { const d = (g + k) % 7; if (o[d][0] && (k > 0 || min < m(o[d][0]))) { testo += ` · apre ${k === 0 ? 'oggi' : k === 1 ? 'domani' : ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'][d]} alle ${o[d][0]}`; break; } }
+  const [apre, chiude] = o[g], aperto = apre && min >= m(apre) && min < m(chiude), h = (t) => t.replace(/^0/, '');
+  let quando = '', alle = '';
+  if (!aperto) for (let k = 0; k < 7; k++) {
+    const d = (g + k) % 7;
+    if (o[d][0] && (k > 0 || min < m(o[d][0]))) { quando = k === 0 ? 'oggi' : k === 1 ? 'domani' : ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'][d]; alle = h(o[d][0]); break; }
+  }
+  const testo = aperto ? `Aperto fino alle ${chiude}` : `Chiuso ora · apre ${quando} alle ${alle}`;
   document.querySelectorAll('.stato').forEach((el) => { el.dataset.aperto = aperto ? 1 : 0; el.textContent = testo; });
-  document.querySelectorAll('.orari tr').forEach((tr, i) => tr.toggleAttribute('data-oggi', +tr.dataset.g === g));
+  document.querySelectorAll('[data-frase]').forEach((el) => {
+    el.textContent = aperto
+      ? `Oggi siamo in centro fino alle ${h(chiude)}: scrivici, ti rispondiamo tra un trattamento e l’altro.`
+      : quando === 'oggi'
+        ? `Oggi apriamo alle ${alle}: scrivici pure adesso, ti rispondiamo appena entriamo.`
+        : `Ora siamo chiusi, riapriamo ${quando} alle ${alle}: scrivici pure, ti rispondiamo appena rientriamo.`;
+  });
+  document.querySelectorAll('.orari tr').forEach((tr) => tr.toggleAttribute('data-oggi', +tr.dataset.g === g));
 }
 
 document.addEventListener('astro:page-load', () => { disegna(); gira(); stato(); gift(); });

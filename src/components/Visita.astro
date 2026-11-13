@@ -3,8 +3,8 @@
 import { site, orari, messaggi } from '../data/site';
 import Wa from './Wa.astro';
 import Foto from './Foto.astro';
-interface Props { msg?: string; titolo?: string; }
-const { msg = messaggi.generico, titolo = 'Ti aspettiamo' } = Astro.props;
+interface Props { msg?: string; titolo?: string; foto?: string; }
+const { msg = messaggi.generico, titolo = 'Ti aspettiamo', foto = 'ingresso' } = Astro.props;
 const ordine = [1, 2, 3, 4, 5, 6, 0];
 ---
 <section class="section section--ink" id="visita">
@@ -25,7 +25,7 @@ const ordine = [1, 2, 3, 4, 5, 6, 0];
       </div>
     </div>
     <a href={site.mappa} target="_blank" rel="noopener" aria-label="Apri la posizione in Google Maps" style="text-decoration:none">
-      <Foto nome="ingresso" alt="L’ingresso del centro estetico Donna Più in via Conciliazione 1 a Baranzate" class="r-ritratto parallasse" />
+      <Foto nome={foto} alt="L’ingresso del centro estetico Donna Più in via Conciliazione 1 a Baranzate" class="r-ritratto parallasse" />
       <p style="margin-top:0.9rem" class="link">Indicazioni stradali</p>
     </a>
   </div>
