@@ -1,0 +1,32 @@
+---
+// Blocco finale riusato su ogni pagina: orari, indirizzo, CTA.
+import { site, orari, messaggi } from '../data/site';
+import Wa from './Wa.astro';
+import Foto from './Foto.astro';
+interface Props { msg?: string; titolo?: string; }
+const { msg = messaggi.generico, titolo = 'Ti aspettiamo' } = Astro.props;
+const ordine = [1, 2, 3, 4, 5, 6, 0];
+---
+<section class="section section--ink" id="visita">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Baranzate · {site.indirizzo.via}</p>
+      <h2 style="margin-block:1.25rem 1.5rem">{titolo}</h2>
+      <p class="stato" style="margin-bottom:1.5rem">Orari di apertura</p>
+      <table class="orari">
+        <caption class="sr-only">Orari di apertura</caption>
+        <tbody>
+          {ordine.map((g) => <tr data-g={g}><td>{orari[g].giorno}</td><td>{orari[g].apre ? `${orari[g].apre} – ${orari[g].chiude}` : 'Chiuso'}</td></tr>)}
+        </tbody>
+      </table>
+      <div class="azioni" style="margin-top:2rem">
+        <Wa msg={msg} />
+        <a class="btn btn--ghost" href={site.telefonoHref}>Chiama {site.telefono}</a>
+      </div>
+    </div>
+    <a href={site.mappa} target="_blank" rel="noopener" aria-label="Apri la posizione in Google Maps" style="text-decoration:none">
+      <Foto nome="ingresso" alt="L’ingresso del centro estetico Donna Più in via Conciliazione 1 a Baranzate" class="r-ritratto parallasse" />
+      <p style="margin-top:0.9rem" class="link">Indicazioni stradali</p>
+    </a>
+  </div>
+</section>

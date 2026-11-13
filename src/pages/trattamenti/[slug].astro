@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import Wa from '../../components/Wa.astro';
+import Listino from '../../components/Listino.astro';
+import Molecole from '../../components/Molecole.astro';
+import Visita from '../../components/Visita.astro';
+import { categorie, type Categoria } from '../../data/trattamenti';
+import { messaggi, site } from '../../data/site';
+export const getStaticPaths = () => categorie.map((cat) => ({ params: { slug: cat.slug }, props: { cat } }));
+const { cat } = Astro.props as { cat: Categoria };
+const altre = categorie.filter((c) => c.slug !== cat.slug);
+const msg = messaggi.categoria(cat.nome);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: cat.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Trattamenti', '/trattamenti/'], [cat.nome, `/trattamenti/${cat.slug}/`]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + p })) },
+  { '@context': 'https://schema.org', '@type': 'OfferCatalog', name: `${cat.nome} · Donna Più`, itemListElement: cat.gruppi.flatMap((g) => g.voci).filter((v) => v.prezzo && !v.unita).map((v) => ({ '@type': 'Offer', price: v.prezzo, priceCurrency: 'EUR', itemOffered: { '@type': 'Service', name: v.nome, description: v.desc, provider: { '@id': `${site.url}/#salone` } } })) },
+];
+---
+<Base title={cat.titoloSeo} description={cat.descSeo} immagine={cat.foto} waMsg={msg} schema={schema}>
+  <section class="cima">
+    <Molecole seme={cat.slug.length * 5} style="width:44rem;right:-12rem;top:-8rem" />
+    <div class="wrap" style="position:relative">
+      <p class="briciole"><a href="/">Home</a><span>/</span><a href="/trattamenti/">Trattamenti</a><span>/</span><span>{cat.nome}</span></p>
+      <div class="cima__grid">
+        <div>
+          <p class="eyebrow">{cat.breve}</p>
+          <h1 style="margin-top:1rem">{cat.nome}</h1>
+          <p class="lead">{cat.claim}</p>
+          <div class="azioni" style="margin-top:2rem">
+            <a class="btn" href="#listino">Vedi i prezzi</a>
+            <Wa msg={msg} class="btn btn--ghost">Chiedi consiglio</Wa>
+          </div>
+        </div>
+        <Foto nome={cat.foto} alt={`${cat.nome}: un trattamento da Donna Più`} class="r-ritratto" priorita sizes="(min-width: 900px) 36vw, 92vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="prosa" style="font-size:clamp(1.2rem,1.6vw,1.375rem)">{cat.intro.map((p) => <p>{p}</p>)}</div>
+      <div class="punti" style="grid-template-columns:1fr">
+        {cat.punti.map((p, i) => (
+          <div class="punto" style={`padding-left:0;border-left:0;${i < cat.punti.length - 1 ? 'border-bottom:1px solid var(--linea)' : ''}`}><h3>{p.titolo}</h3><p class="muted">{p.testo}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sabbia" id="listino">
+    <div class="wrap">
+      <div class="testa" style="margin-bottom:1rem">
+        <p class="eyebrow">Listino</p>
+        <h2>Scegli e prenota</h2>
+        <p class="lead muted">Tocca il prezzo per aggiungere un trattamento alla richiesta. Puoi sceglierne più di uno, anche da altre pagine.</p>
+      </div>
+      <Listino cat={cat} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="striscia" tabindex="0" aria-label={`Foto: ${cat.nome}`}>
+      {cat.galleria.map((f, i) => <Foto nome={f} alt={`${cat.nome} da Donna Più, foto ${i + 1}`} class="r-ritratto" />)}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <p class="eyebrow">Domande frequenti</p>
+        <h2 style="margin-top:1.25rem">Buono a sapersi</h2>
+      </div>
+      <div class="faq">
+        {cat.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        <details><summary>Come prenoto?</summary><p>Su WhatsApp al {site.whatsappLabel}: scegli i trattamenti dal listino qui sopra e invia la richiesta, oppure chiamaci allo {site.telefono}.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow" style="margin-bottom:1.5rem">Altri trattamenti</p>
+      <nav class="chips" aria-label="Altre categorie">{altre.map((c) => <a class="chip" href={`/trattamenti/${c.slug}/`}>{c.nome}</a>)}</nav>
+    </div>
+  </section>
+
+  <Visita msg={msg} titolo="Prenota il tuo momento" />
+</Base>

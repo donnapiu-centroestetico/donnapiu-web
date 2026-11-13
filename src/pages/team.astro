@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Wa from '../components/Wa.astro';
+import Visita from '../components/Visita.astro';
+import { team, messaggi, recensioni } from '../data/site';
+---
+<Base title="Chi siamo: il team e il centro" description="Donna Più è un centro estetico a Baranzate, partner Comfort Zone, da oltre trent’anni. Conosci il team, il nostro metodo e gli spazi del centro." immagine="team">
+  <section class="cima">
+    <div class="wrap">
+      <p class="briciole"><a href="/">Home</a><span>/</span><span>Chi siamo</span></p>
+      <div class="cima__grid">
+        <div>
+          <p class="eyebrow">Chi siamo</p>
+          <h1 style="margin-block:1rem 1.25rem">Tre persone, la stessa cura</h1>
+          <p class="lead">Da oltre trent’anni in via Conciliazione. Molte clienti sono arrivate da ragazze e oggi ci portano le figlie.</p>
+        </div>
+        <Foto nome="team" alt="Il team di Donna Più davanti alla parete in pietra del centro" class="r-ritratto" priorita sizes="(min-width: 900px) 36vw, 92vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="testa"><p class="eyebrow">Il team</p><h2>Chi trovi in cabina</h2></div>
+      <div class="squadra">
+        {team.map((p) => (
+          <article class="persona reveal">
+            <Foto nome={p.foto} alt={p.nome ? `${p.nome}, ${p.ruolo}` : p.ruolo} class="r-ritratto" sizes="(min-width: 800px) 30vw, 92vw" />
+            <h3>{p.nome || p.ruolo.split(' · ')[0]}</h3>
+            <p class="ruolo">{p.nome ? p.ruolo : p.ruolo.split(' · ')[1] ?? 'Donna Più'}</p>
+            <p class="muted">{p.bio}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Partner Comfort Zone</p>
+        <h2 style="margin-block:1.25rem 1.5rem">Formule che rispettano la pelle e il pianeta</h2>
+        <p class="lead muted">Le formulazioni che usiamo in cabina sono ricche di ingredienti naturali e molecole high-tech, prive di derivati animali, siliconi e parabeni. Sono sviluppate e prodotte in Italia secondo criteri di sicurezza, performance e sostenibilità.</p>
+        <p style="margin-top:1.5rem" class="muted">Gli stessi prodotti li trovi in negozio, per continuare il trattamento a casa.</p>
+      </div>
+      <Foto nome="partner" alt="Targa partner Comfort Zone, conscious skin science" class="r-largo parallasse" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="margin-bottom:2rem"><p class="eyebrow">Gli spazi</p></div>
+    <div class="striscia" tabindex="0" aria-label="Foto del centro">
+      <Foto nome="reception-2" alt="Reception" class="r-largo largo" />
+      <Foto nome="cabina" alt="Cabina trattamenti" class="r-ritratto" />
+      <Foto nome="reception-3" alt="Banco accoglienza" class="r-largo largo" />
+      <Foto nome="cabina-2" alt="Cabina con lettino" class="r-ritratto" />
+      <Foto nome="prodotti-retail" alt="Prodotti Comfort Zone in vendita" class="r-ritratto" />
+      <Foto nome="cabina-3" alt="Cabina" class="r-largo largo" />
+    </div>
+    <div class="wrap" style="margin-top:var(--section)">
+      <blockquote style="max-width:52rem">
+        <p style="font-size:clamp(1.75rem,3.6vw,3rem);line-height:1.15">“{recensioni[0].testo}”</p>
+        <footer class="eyebrow" style="margin-top:1.5rem">{recensioni[0].autore}, cliente</footer>
+      </blockquote>
+      <div class="azioni" style="margin-top:2.5rem"><Wa msg={messaggi.team}>Vieni a conoscerci</Wa></div>
+    </div>
+  </section>
+
+  <Visita />
+</Base>

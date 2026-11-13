@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import { foto } from '../data/foto';
+interface Props { nome: string; alt: string; class?: string; sizes?: string; priorita?: boolean; }
+const { nome, alt, class: cls = '', sizes = '(min-width: 900px) 45vw, 92vw', priorita = false } = Astro.props;
+---
+<div class={`foto ${cls}`}>
+  <Image src={foto(nome)} alt={alt} widths={[360, 640, 960, 1400]} sizes={sizes} quality={68}
+    loading={priorita ? 'eager' : 'lazy'} fetchpriority={priorita ? 'high' : 'auto'} decoding="async" />
+</div>

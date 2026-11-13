@@ -1,0 +1,8 @@
+---
+// Link WhatsApp con messaggio precompilato. data-wa = messaggio base; app.js aggiunge la provenienza al click.
+import { wa } from '../data/site';
+import IconaWa from './IconaWa.astro';
+interface Props { msg: string; class?: string; icona?: boolean; }
+const { msg, class: cls = 'btn', icona = true } = Astro.props;
+---
+<a class={cls} href={wa(msg)} data-wa={msg} target="_blank" rel="noopener">{icona && <IconaWa />}<slot>Prenota su WhatsApp</slot></a>

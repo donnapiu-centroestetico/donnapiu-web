@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Wa from '../components/Wa.astro';
+import Visita from '../components/Visita.astro';
+import { site, messaggi } from '../data/site';
+---
+<Base title="Contatti, orari e come arrivare" description="Donna Più centro estetico: Via Conciliazione 1, Baranzate (MI). WhatsApp 389 446 2994, telefono 02 356 1007. Orari di apertura e indicazioni stradali." immagine="ingresso">
+  <section class="cima" style="padding-bottom:var(--section)">
+    <div class="wrap">
+      <p class="briciole"><a href="/">Home</a><span>/</span><span>Contatti</span></p>
+      <div class="cima__grid">
+        <div>
+          <p class="eyebrow">Contatti</p>
+          <h1 style="margin-block:1rem 1.25rem">Scrivici, rispondiamo noi</h1>
+          <p class="lead muted">Il modo più veloce per prenotare è WhatsApp: ti rispondiamo tra un trattamento e l’altro, di solito in giornata.</p>
+          <p class="stato" style="margin-top:1.5rem">Orari di apertura</p>
+          <dl style="margin-top:2.5rem;display:grid;gap:1.5rem;border-top:2px solid var(--ink);padding-top:1.5rem">
+            <div><dt class="etichetta">WhatsApp</dt><dd><Wa msg={messaggi.generico} class="" icona={false}><span style="font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1">{site.whatsappLabel}</span></Wa></dd></div>
+            <div><dt class="etichetta">Telefono</dt><dd><a href={site.telefonoHref} style="font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1;text-decoration:none">{site.telefono}</a></dd></div>
+            <div><dt class="etichetta">Indirizzo</dt><dd><a href={site.mappa} target="_blank" rel="noopener">{site.indirizzo.via}, {site.indirizzo.cap} {site.indirizzo.citta} ({site.indirizzo.prov})</a></dd></div>
+            <div><dt class="etichetta">Social</dt><dd><a href={site.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={site.facebook} target="_blank" rel="noopener">Facebook</a></dd></div>
+          </dl>
+          <div class="azioni" style="margin-top:2rem"><Wa msg={messaggi.generico} /><a class="btn btn--ghost" href={site.mappa} target="_blank" rel="noopener">Indicazioni</a></div>
+        </div>
+        <Foto nome="esterno" alt="La vetrina di Donna Più con l’insegna, al numero 1 di via Conciliazione" class="r-quadro" priorita sizes="(min-width: 900px) 36vw, 92vw" />
+      </div>
+    </div>
+  </section>
+  <Visita titolo="Orari" />
+</Base>

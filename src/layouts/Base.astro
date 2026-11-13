@@ -1,0 +1,133 @@
+---
+import '@fontsource/pt-sans-narrow/latin-400.css';
+import '@fontsource/pt-sans-narrow/latin-700.css';
+import '../styles/global.css';
+import fontBold from '@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-700-normal.woff2?url';
+import fontRegular from '@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-400-normal.woff2?url';
+import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import { site, orari, messaggi } from '../data/site';
+import { categorie } from '../data/trattamenti';
+import { foto } from '../data/foto';
+import Logo from '../assets/logo.svg?raw';
+import Wa from '../components/Wa.astro';
+import IconaWa from '../components/IconaWa.astro';
+import Molecole from '../components/Molecole.astro';
+
+interface Props { title: string; description?: string; immagine?: string; noindex?: boolean; waMsg?: string; schema?: object[]; }
+const { title, description = site.descrizione, immagine = 'viso-massaggio', noindex = false, waMsg = messaggi.generico, schema = [] } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const og = await getImage({ src: foto(immagine), width: 1200, height: 630, format: 'jpg', quality: 75 });
+const titolo = path === '/' ? title : `${title} | Donna Più, Baranzate`;
+const voci = [
+  { href: '/trattamenti/', label: 'Trattamenti' },
+  { href: '/sposa/', label: 'Sposa' },
+  { href: '/gift-card/', label: 'Gift card' },
+  { href: '/team/', label: 'Chi siamo' },
+  { href: '/contatti/', label: 'Contatti' },
+];
+const salone = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  '@id': `${site.url}/#salone`,
+  name: 'Donna Più centro estetico',
+  url: site.url,
+  image: new URL(og.src, site.url).href,
+  logo: `${site.url}/logo.svg`,
+  telephone: '+39023561007',
+  priceRange: '€€',
+  address: { '@type': 'PostalAddress', streetAddress: site.indirizzo.via, postalCode: site.indirizzo.cap, addressLocality: site.indirizzo.citta, addressRegion: site.indirizzo.prov, addressCountry: 'IT' },
+  openingHoursSpecification: orari.filter((o) => o.apre).map((o) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: o.schema, opens: o.apre, closes: o.chiude })),
+  sameAs: [site.instagram, site.facebook],
+};
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titolo}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontBold} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontRegular} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#fbfaf8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="Donna Più centro estetico" />
+    <meta property="og:title" content={titolo} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {[salone, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="sr-only" href="#contenuto">Vai al contenuto</a>
+    <header class="header">
+      <div class="wrap header__in">
+        <a class="logo" href="/" aria-label="Donna Più centro estetico, home" set:html={Logo} />
+        <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"></button>
+        <nav class="nav" id="nav" aria-label="Principale">
+          {voci.map((v) => <a href={v.href} aria-current={path.startsWith(v.href) ? 'page' : undefined}>{v.label}</a>)}
+          <Wa msg={waMsg}>Prenota</Wa>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenuto"><slot /></main>
+
+    <footer class="footer">
+      <Molecole seme={21} nodi={12} />
+      <div class="wrap">
+        <div class="footer__grid">
+          <div>
+            <a class="logo" href="/" aria-label="Donna Più, home" set:html={Logo} />
+            <p class="muted" style="max-width:22em;color:var(--tortora)">Centro estetico a Baranzate, partner Comfort Zone. Da oltre trent’anni, come in famiglia.</p>
+          </div>
+          <div>
+            <h2>Trattamenti</h2>
+            <ul>{categorie.map((c) => <li><a href={`/trattamenti/${c.slug}/`}>{c.nome}</a></li>)}</ul>
+          </div>
+          <div>
+            <h2>Il centro</h2>
+            <ul>
+              <li><a href="/sposa/">Sposa</a></li>
+              <li><a href="/gift-card/">Gift card</a></li>
+              <li><a href="/team/">Chi siamo</a></li>
+              <li><a href="/contatti/">Contatti e orari</a></li>
+              <li><a href="/listino.pdf">Listino PDF</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Vieni a trovarci</h2>
+            <ul>
+              <li><a href={site.mappa} target="_blank" rel="noopener">{site.indirizzo.via}<br />{site.indirizzo.cap} {site.indirizzo.citta} ({site.indirizzo.prov})</a></li>
+              <li><a href={site.telefonoHref}>Tel. {site.telefono}</a></li>
+              <li><Wa msg={waMsg} class="" icona={false}>WhatsApp {site.whatsappLabel}</Wa></li>
+              <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={site.facebook} target="_blank" rel="noopener">Facebook</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__fine">
+          <span>© {new Date().getFullYear()} Donna Più centro estetico · {site.indirizzo.via}, {site.indirizzo.citta}</span>
+          <a href="/privacy/">Privacy</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="dock no-print" data-n="0">
+      <div class="dock__info" aria-live="polite"><b></b><span></span></div>
+      <button class="dock__svuota" type="button" aria-label="Svuota la richiesta">×</button>
+      <a class="dock__wa" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waMsg)}`} data-wa={waMsg} data-dock target="_blank" rel="noopener"><IconaWa />Prenota</a>
+    </div>
+
+    <script define:vars={{ orariJs: orari.map((o) => [o.apre ?? null, o.chiude ?? null]) }} is:inline>window.__orari = orariJs;</script>
+    <script>import '../scripts/app.js';</script>
+  </body>
+</html>

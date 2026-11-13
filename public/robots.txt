@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /design-system/
+
+Sitemap: https://donnapiubaranzate.com/sitemap-index.xml

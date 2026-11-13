@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Wa from '../components/Wa.astro';
+import Molecole from '../components/Molecole.astro';
+import Visita from '../components/Visita.astro';
+import { messaggi } from '../data/site';
+const tappe = [
+  { quando: '3–6 mesi prima', titolo: 'Check-up e piano', testo: 'Skin Test e Body Test: capiamo come sta la pelle e costruiamo il percorso viso e corpo. È anche il momento giusto per iniziare l’epilazione laser.', link: ['/trattamenti/hi-tech/', 'Check-up e Hi-Tech'] },
+  { quando: '2–3 mesi prima', titolo: 'Percorso viso e corpo', testo: 'Peeling, idratazione profonda o Pro-Lift per la luminosità; drenanti e tonificanti per sentirti leggera nell’abito.', link: ['/trattamenti/viso/', 'Trattamenti viso'] },
+  { quando: '1–2 mesi prima', titolo: 'Prova trucco', testo: 'Definiamo insieme stile, intensità e tenuta. Porta una foto dell’abito e dell’acconciatura: il trucco deve parlare la stessa lingua.', link: ['/trattamenti/trucco-ciglia/', 'Trucco e ciglia'] },
+  { quando: 'La settimana prima', titolo: 'Gli ultimi dettagli', testo: 'Epilazione, manicure e pedicure con semipermanente, laminazione ciglia. E un rituale per dormire bene: ne avrai bisogno.', link: ['/trattamenti/massaggi-rituali/', 'Massaggi e rituali'] },
+  { quando: 'Il giorno', titolo: 'Trucco sposa', testo: 'Il trucco che abbiamo provato insieme, pensato per durare dalla cerimonia all’ultimo ballo e per rendere bene in foto.', link: null },
+];
+---
+<Base title="Trucco sposa e percorso pre-matrimonio" description="Trucco sposa a Baranzate da € 150, prova trucco e percorso viso e corpo per arrivare al matrimonio al meglio. Chiedi disponibilità per la tua data su WhatsApp." immagine="trucco" waMsg={messaggi.sposa}>
+  <section class="cima">
+    <Molecole seme={13} style="width:44rem;right:-12rem;top:-8rem" />
+    <div class="wrap" style="position:relative">
+      <p class="briciole"><a href="/">Home</a><span>/</span><span>Sposa</span></p>
+      <div class="cima__grid">
+        <div>
+          <p class="eyebrow">Matrimonio</p>
+          <h1 style="margin-top:1rem">Il giorno più bello, tu al naturale</h1>
+          <p class="lead">Un trucco che ti somiglia e un percorso per arrivarci con la pelle al meglio. Ci pensiamo noi, passo dopo passo.</p>
+          <div class="azioni" style="margin-top:2rem">
+            <Wa msg={messaggi.sposa}>Chiedi disponibilità</Wa>
+            <a class="btn btn--ghost" href="#percorso">Il percorso</a>
+          </div>
+        </div>
+        <Foto nome="trucco" alt="Trucco sposa: applicazione del rossetto con il pennello" class="r-ritratto" priorita sizes="(min-width: 900px) 36vw, 92vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="punti">
+        <div class="punto"><span class="punto__n">Trucco sposa</span><h3>da € 150</h3><p class="muted">Studio del look e trucco il giorno del matrimonio.</p></div>
+        <div class="punto"><span class="punto__n">Invitate, damigelle, mamme</span><h3>€ 60</h3><p class="muted">Trucco evento, anche per più persone lo stesso giorno.</p></div>
+        <div class="punto"><span class="punto__n">Sguardo</span><h3>€ 70 / € 100</h3><p class="muted">Laminazione o extension ciglia, da fare qualche giorno prima.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sabbia" id="percorso">
+    <div class="wrap split" style="align-items:start">
+      <div style="position:sticky;top:6.5rem">
+        <p class="eyebrow">Conto alla rovescia</p>
+        <h2 style="margin-block:1.25rem 1.5rem">Il percorso sposa</h2>
+        <p class="lead muted">Un esempio di calendario. Lo adattiamo alla tua data, alla tua pelle e al tempo che hai: anche se manca un mese.</p>
+      </div>
+      <ol class="percorso">
+        {tappe.map((t) => (
+          <li class="tappa reveal">
+            <p class="tappa__quando">{t.quando}</p>
+            <h3>{t.titolo}</h3>
+            <p class="muted">{t.testo}</p>
+            {t.link && <p style="margin-top:0.75rem"><a class="link" href={t.link[0]}>{t.link[1]}</a></p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <Foto nome="viso-massaggio-2" alt="Trattamento viso rilassante prima del matrimonio" class="r-largo" />
+      <div>
+        <p class="eyebrow">Un’idea</p>
+        <h2 style="margin-block:1.25rem 1.5rem">Regalo per la sposa?</h2>
+        <p class="lead muted">Testimoni e amiche: una gift card per un rituale prima del matrimonio è il regalo che non finisce in un cassetto.</p>
+        <p style="margin-top:1.5rem"><a class="link" href="/gift-card/">Crea una gift card</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Visita msg={messaggi.sposa} titolo="Parliamo della tua data" />
+</Base>

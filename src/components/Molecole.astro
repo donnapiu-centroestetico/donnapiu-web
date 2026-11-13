@@ -1,0 +1,17 @@
+---
+// Motivo "molecole" ripreso dall'insegna: nodi e legami generati da un seme, così ogni uso è diverso ma ripetibile.
+interface Props { seme?: number; nodi?: number; class?: string; style?: string; }
+const { seme = 7, nodi = 10, class: cls = '', style } = Astro.props;
+let s = seme;
+const rnd = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
+const pts = Array.from({ length: nodi }, (_, i) => ({ x: 40 + rnd() * 320, y: 40 + rnd() * 220, r: 7 + rnd() * rnd() * 30, o: 0.45 + rnd() * 0.55, i }));
+const legami: [number, number][] = [];
+pts.forEach((p, i) => {
+  const vicini = pts.map((q, j) => ({ j, d: Math.hypot(p.x - q.x, p.y - q.y) })).filter((v) => v.j !== i).sort((a, b) => a.d - b.d);
+  for (const v of vicini.slice(0, i % 3 === 0 ? 2 : 1)) if (!legami.some(([a, b]) => (a === v.j && b === i))) legami.push([i, v.j]);
+});
+---
+<svg class={`molecole ${cls}`} style={style} viewBox="0 0 400 300" aria-hidden="true" fill="currentColor">
+  {legami.map(([a, b]) => <line x1={pts[a].x} y1={pts[a].y} x2={pts[b].x} y2={pts[b].y} stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="0.55" />)}
+  {pts.map((p) => <circle cx={p.x} cy={p.y} r={p.r} opacity={p.o} style={`--i:${p.i}`} />)}
+</svg>

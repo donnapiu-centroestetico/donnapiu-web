@@ -1,0 +1,45 @@
+---
+// Listino di una categoria. Ogni prezzo è un bottone: aggiunge il trattamento alla richiesta WhatsApp (dock in basso).
+import { type Categoria, prezzo, euro, voceId } from '../data/trattamenti';
+interface Props { cat: Categoria; }
+const { cat } = Astro.props;
+---
+{cat.gruppi.map((g) => (
+  <section class="gruppo">
+    <div class="gruppo__testa">
+      <h3 class="gruppo__titolo">{g.titolo ?? cat.nome}</h3>
+      {g.nota && <p class="gruppo__nota">{g.nota}</p>}
+    </div>
+    <ul class="voci">
+      {g.voci.map((v) => {
+        const id = voceId(cat, v);
+        return (
+          <li class="voce" id={id.split('/')[1]} data-cerca={`${v.nome} ${g.titolo ?? ''} ${cat.nome} ${v.desc ?? ''}`.toLowerCase()}>
+            <div>
+              <h4 class="voce__nome">{v.nome}</h4>
+              {v.desc && <p class="voce__desc">{v.desc}</p>}
+            </div>
+            <div class="voce__azioni">
+              <button class="scelta" type="button" aria-pressed="false" data-id={id} data-nome={v.nome} data-prezzo={prezzo(v)} data-euro={v.unita ? 0 : v.prezzo ?? 0}
+                aria-label={`${v.nome}, ${prezzo(v)}: aggiungi alla richiesta`}>
+                <span>{v.pack && <small>singola </small>}{prezzo(v)}</span><i></i>
+              </button>
+              {v.express && (
+                <button class="scelta" type="button" aria-pressed="false" data-id={`${id}-express`} data-nome={`${v.nome} express`} data-prezzo={euro(v.express)} data-euro={v.express}
+                  aria-label={`${v.nome} express, ${euro(v.express)}: aggiungi alla richiesta`}>
+                  <span><small>express </small>{euro(v.express)}</span><i></i>
+                </button>
+              )}
+              {v.pack && (
+                <button class="scelta" type="button" aria-pressed="false" data-id={`${id}-x${v.pack.n}`} data-nome={`${v.nome}, ${v.pack.n} sedute`} data-prezzo={euro(v.pack.prezzo)} data-euro={v.pack.prezzo}
+                  aria-label={`${v.nome}, ${v.pack.n} sedute, ${euro(v.pack.prezzo)}: aggiungi alla richiesta`}>
+                  <span><small>{v.pack.n} sedute </small>{euro(v.pack.prezzo)}</span><i></i>
+                </button>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+))}

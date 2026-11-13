@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Wa from '../components/Wa.astro';
+import Molecole from '../components/Molecole.astro';
+import Visita from '../components/Visita.astro';
+import { messaggi, recensioni, site } from '../data/site';
+import { categorie, prezzoMinimo, euro } from '../data/trattamenti';
+const parole = ['luminosa', 'leggera', 'liscia', 'rilassata', 'te'];
+const nastro = [...categorie.map((c) => c.nome), 'Sposa', 'Gift card'];
+---
+<Base title="Donna Più | Centro estetico a Baranzate · partner Comfort Zone">
+  <section class="hero">
+    <Molecole seme={3} nodi={11} style="width:min(60rem,95vw);right:-12rem;top:-6rem" />
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow">Centro estetico · Baranzate (MI)</p>
+        <h1 class="display">
+          <span class="sr-only">Donna Più, centro estetico a Baranzate: </span>Più
+          <span class="gira" data-parole={parole.join('|')}><span>{parole[0]}</span></span>
+        </h1>
+        <p class="lead">Viso, corpo, laser e rituali Comfort Zone a due passi da Milano. Da oltre trent’anni ci prendiamo cura di te come si fa in famiglia.</p>
+        <div class="azioni" style="margin-block:2rem 1.25rem">
+          <Wa msg={messaggi.generico} />
+          <a class="btn btn--ghost" href="/trattamenti/">Trattamenti e prezzi</a>
+        </div>
+        <p class="stato muted">Lun 15–19:30 · Mar–Ven 9–19:30 · Sab 8–14</p>
+      </div>
+      <div class="hero__foto">
+        <Foto nome="viso-massaggio" alt="Massaggio viso in cabina da Donna Più" class="r-ritratto" priorita sizes="(min-width: 900px) 36vw, 80vw" />
+        <Foto nome="campane" alt="Campana tibetana usata nei rituali" class="r-quadro" sizes="(min-width: 900px) 18vw, 40vw" priorita />
+      </div>
+    </div>
+  </section>
+
+  <div class="nastro" aria-hidden="true">
+    <div class="nastro__in">{[...nastro, ...nastro].map((n) => <span>{n}</span>)}</div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="testa">
+        <p class="eyebrow">Trattamenti</p>
+        <h2>Scegli da dove iniziare</h2>
+        <p class="lead muted">Otto aree, un listino chiaro. Tocca un prezzo per aggiungerlo alla tua richiesta: la prenotazione parte in un messaggio.</p>
+      </div>
+      <nav class="indice" aria-label="Categorie di trattamenti">
+        {categorie.map((c, i) => (
+          <a class="indice__riga" href={`/trattamenti/${c.slug}/`}>
+            <span class="indice__num">{String(i + 1).padStart(2, '0')}</span>
+            <Foto nome={c.foto} alt="" sizes="17rem" />
+            <span class="indice__nome">{c.nome}</span>
+            <span class="indice__breve">{c.breve}</span>
+            <span class="indice__info"><b>da {euro(prezzoMinimo(c))}</b>scopri →</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap split">
+      <Foto nome="laser" alt="Seduta di epilazione laser con Laser Premium Comfort Zone" class="r-ritratto parallasse" />
+      <div>
+        <p class="eyebrow">Nuove tecnologie</p>
+        <h2 style="margin-block:1.25rem 1.5rem">Laser Premium. Efficace, e senza dolore.</h2>
+        <p class="lead muted">La testa in cristallo di zaffiro raffredda la pelle mentre il laser lavora su radice e bulbo. Accanto, Face &amp; Body 3.0: radiofrequenza, vacuum e laser a diodo per lifting viso e rimodellamento corpo.</p>
+        <div class="punti" style="margin-block:2.5rem">
+          <div class="punto"><h3>5 taglie</h3><p class="muted">Prezzo per dimensione della zona, da € 45.</p></div>
+          <div class="punto"><h3>− € 100</h3><p class="muted">Con il pacchetto da 10 sedute.</p></div>
+          <div class="punto"><h3>3 in 1</h3><p class="muted">Le tecnologie di Face &amp; Body 3.0.</p></div>
+        </div>
+        <div class="azioni">
+          <a class="btn" href="/trattamenti/laser/">Epilazione laser</a>
+          <a class="btn btn--ghost" href="/trattamenti/hi-tech/">Hi-Tech</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="testa">
+        <p class="eyebrow">Il metodo</p>
+        <h2>Prima ascoltiamo, poi trattiamo</h2>
+        <p class="lead muted">Nessun percorso uguale per tutte. Si comincia da un check-up e da due chiacchiere, senza impegno.</p>
+      </div>
+      <div class="split">
+        <div class="punti" style="grid-template-columns:1fr">
+          <div class="punto" style="padding-left:0;border-left:0;border-bottom:1px solid var(--linea)"><span class="punto__n">01</span><h3>Check-up</h3><p class="muted">Skin Test per il viso su 7 parametri, Body Test per il corpo su 10. Capiamo da dove partire.</p></div>
+          <div class="punto" style="padding-left:0;border-left:0;border-bottom:1px solid var(--linea)"><span class="punto__n">02</span><h3>In cabina</h3><p class="muted">Protocolli Comfort Zone, manualità dedicate e tecnologia, scelti sulla tua pelle.</p></div>
+          <div class="punto" style="padding-left:0;border-left:0"><span class="punto__n">03</span><h3>A casa</h3><p class="muted">Ti consigliamo pochi prodotti giusti per mantenere il risultato tra una seduta e l’altra.</p></div>
+        </div>
+        <div>
+          <Foto nome="consulenza" alt="Consulenza personalizzata con un’estetista di Donna Più" class="r-largo" />
+          <div class="azioni" style="margin-top:1.5rem"><Wa msg={messaggi.consulenza}>Prenota una consulenza</Wa></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap duo">
+      <a class="tessera reveal" href="/sposa/">
+        <Foto nome="trucco" alt="" />
+        <p class="eyebrow">Matrimonio</p>
+        <h2>Sposa</h2>
+        <p>Trucco per il grande giorno e un percorso viso e corpo per arrivarci al meglio.</p>
+        <span class="link">Il percorso sposa</span>
+      </a>
+      <a class="tessera tessera--ink reveal" href="/gift-card/">
+        <Molecole seme={9} style="width:38rem;right:-10rem;top:-6rem;color:var(--paper);opacity:.14" />
+        <p class="eyebrow">Regala</p>
+        <h2>Gift card</h2>
+        <p>Un rituale, un trattamento viso o un importo libero: componila in un minuto.</p>
+        <span class="link">Crea la tua gift card</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section section--sabbia">
+    <div class="wrap">
+      <div class="testa">
+        <p class="eyebrow">Dicono di noi</p>
+        <h2>“Mi sembra di stare in famiglia”</h2>
+        <p><a class="link" href={site.recensioni} target="_blank" rel="noopener">Leggi le recensioni su Google</a></p>
+      </div>
+      <div class="voci-clienti">
+        {recensioni.map((r) => (
+          <blockquote class="recensione reveal">
+            <p>“{r.testo}”</p>
+            <footer><cite style="font-style:normal">{r.autore}</cite><span aria-label="5 stelle su 5">★★★★★</span></footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="margin-bottom:clamp(2rem,5vw,4rem)">
+      <div>
+        <p class="eyebrow">Il centro</p>
+        <h2 style="margin-block:1.25rem 1.5rem">Uno spazio piccolo, pensato per stare bene</h2>
+        <p class="lead muted">Luci calde, cabine raccolte, il profumo degli oli essenziali. E tre persone che ti conoscono per nome.</p>
+        <p style="margin-top:1.5rem"><a class="link" href="/team/">Conosci il team</a></p>
+      </div>
+      <Foto nome="team" alt="Il team di Donna Più: la titolare con le due estetiste" class="r-largo" />
+    </div>
+    <div class="striscia" tabindex="0" aria-label="Foto del centro">
+      <Foto nome="reception-2" alt="La reception di Donna Più" class="r-largo largo" />
+      <Foto nome="cabina" alt="Una cabina trattamenti" class="r-ritratto" />
+      <Foto nome="prodotti" alt="Oli e prodotti Comfort Zone in cabina" class="r-ritratto" />
+      <Foto nome="reception" alt="L’area accoglienza con i prodotti" class="r-largo largo" />
+      <Foto nome="campane-3" alt="Campane tibetane" class="r-ritratto" />
+      <Foto nome="partner" alt="Targa partner Comfort Zone" class="r-ritratto" />
+      <Foto nome="cabina-4" alt="Lettino in cabina" class="r-ritratto" />
+    </div>
+  </section>
+
+  <Visita />
+</Base>

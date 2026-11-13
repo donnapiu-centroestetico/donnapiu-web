@@ -1,0 +1,91 @@
+---
+// Guida di stile interna (non indicizzata). Stessi token del sito: da qui si derivano listino, volantini, cartelli.
+import Base from '../layouts/Base.astro';
+import Molecole from '../components/Molecole.astro';
+import Wa from '../components/Wa.astro';
+import Logo from '../assets/logo.svg?raw';
+import LogoCompatto from '../assets/logo-compact.svg?raw';
+import { site } from '../data/site';
+const colori = [
+  ['Ink', '#1d1d1b', 'Testo, bottoni, righe'], ['Paper', '#fbfaf8', 'Fondo'], ['Sabbia', '#f0ebe4', 'Fondo alternato'],
+  ['Grigio insegna', '#e6e6e6', 'Fondo insegna e stampa b/n'], ['Linea', '#d8d2ca', 'Filetti'], ['Tortora', '#a59c91', 'Molecole, divise'],
+  ['Pietra', '#6a635c', 'Testo secondario'], ['Ottone', '#96733d', 'Unico accento, con parsimonia'],
+];
+const provenienze = ['volantino', 'listino', 'insegna', 'qr', 'instagram', 'facebook', 'google', 'giftcard'];
+---
+<Base title="Design system" noindex>
+  <section class="cima"><div class="wrap">
+    <p class="eyebrow">Guida di stile</p>
+    <h1 style="margin-block:1rem 1.25rem">Design system</h1>
+    <p class="lead muted">Un solo carattere, bianco e nero caldo, tre segni: il Più, le molecole, la riga. Vale per il sito, il listino, i volantini e i cartelli in negozio.</p>
+  </div></section>
+  <div class="wrap" style="padding-block:var(--section)">
+
+    <section class="ds-sezione"><h3>Logo</h3>
+      <div class="prosa" style="max-width:none">
+        <div class="tavola">
+          <div><div style="max-width:15rem" set:html={Logo} /><p class="muted" style="margin-top:1rem">Principale. È quello dell’insegna: non si ridisegna, non si cambia carattere. Larghezza minima 30 mm / 110 px.</p></div>
+          <div><div style="max-width:9rem" set:html={LogoCompatto} /><p class="muted" style="margin-top:1rem">Compatto, sotto i 110 px: senza “centro estetico”, filetto più spesso per restare leggibile.</p></div>
+          <div><img src="/favicon.svg" alt="" width="64" height="64" /><p class="muted" style="margin-top:1rem">Favicon e icona social: D + Più. Solo dove il logo intero non entra.</p></div>
+          <div style="background:var(--ink);color:var(--paper)"><div style="max-width:15rem" set:html={Logo} /><p style="margin-top:1rem;color:var(--tortora)">In negativo su Ink.</p></div>
+          <div style="background:var(--grigio)"><Molecole seme={3} style="width:120%;right:-30%;top:-20%;color:#888" /><div style="max-width:15rem;position:relative" set:html={Logo} /><p class="muted" style="margin-top:1rem;position:relative">Insegna: logo al centro su grigio, molecole ai lati.</p></div>
+        </div>
+        <p>Area di rispetto: l’altezza della “D” su tutti i lati. Mai su foto senza un fondo pieno dietro.</p>
+      </div>
+    </section>
+
+    <section class="ds-sezione"><h3>Colori</h3>
+      <div class="campioni">{colori.map(([n, h, u]) => <div class="campione"><i style={`background:${h}`}></i><b>{n}</b><span>{h} · {u}</span></div>)}</div>
+    </section>
+
+    <section class="ds-sezione"><h3>Carattere</h3>
+      <div>
+        <p class="display" style="font-size:clamp(3rem,9vw,7rem)">PT Sans Narrow</p>
+        <div class="tavola" style="margin-top:1.5rem">
+          <div><h2>Titolo</h2><p class="muted" style="margin-top:.75rem">Bold, maiuscolo, interlinea 0,9. Titoli corti: massimo 6–7 parole.</p></div>
+          <div><p class="eyebrow">Etichetta</p><p class="muted" style="margin-top:.75rem">Bold 13 px, maiuscolo, spaziatura 0,16 em, preceduta dal +.</p></div>
+          <div><p>Testo corrente in Regular 19 px, interlinea 1,5, righe di 60 caratteri al massimo.</p><p class="muted" style="margin-top:.75rem">In stampa: 10–11 pt.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-sezione"><h3>I tre segni</h3>
+      <div class="tavola">
+        <div><p class="display" style="font-size:6rem;color:var(--ottone)">+</p><h3 style="margin-top:1rem">Il Più</h3><p class="muted">Il nome diventa segno: apre le etichette, separa le voci, è il bottone “aggiungi”. Titoli che iniziano con “Più…”.</p></div>
+        <div style="min-height:15rem"><Molecole seme={5} style="width:100%;left:0;top:0;opacity:.6" /><div style="position:relative;margin-top:9rem"><h3>Le molecole</h3><p class="muted">Dall’insegna. Sempre in grigio, sempre dietro, mai sopra i testi. Tagliate dal bordo.</p></div></div>
+        <div><div style="border-left:2px solid var(--ink);padding-left:1rem"><p class="voce__nome">Nome trattamento</p><p class="voce__desc">Descrizione in una o due righe.</p></div><h3 style="margin-top:1.5rem">La riga</h3><p class="muted">Dal listino cartaceo: il filetto verticale da 2 px separa la categoria dalle voci. È la griglia di tutti i listini.</p></div>
+      </div>
+    </section>
+
+    <section class="ds-sezione"><h3>Componenti</h3>
+      <div style="display:grid;gap:1.5rem">
+        <div class="azioni"><Wa msg="Prova" /><a class="btn btn--ghost" href="#">Secondario</a><a class="chip" href="#">Chip</a><button class="scelta" type="button" aria-pressed="false" data-id="ds/prova" data-nome="Prova" data-prezzo="€ 65" data-euro="65"><span>€ 65</span><i></i></button><a class="link" href="#">Link</a></div>
+        <p class="muted">Bottoni a pillola, un solo bottone pieno per schermata. Il prezzo è un bottone: tocca e il + ruota.</p>
+      </div>
+    </section>
+
+    <section class="ds-sezione"><h3>Applicazioni</h3>
+      <div class="tavola">
+        <div class="foglio"><Molecole seme={3} style="width:90%;right:-30%;top:-8%" /><div style="width:7rem;position:relative" set:html={Logo} /><p class="display" style="font-size:2.6rem;margin-top:auto;position:relative">Menu<br />tratta&shy;menti</p><p class="muted" style="font-size:.8rem;margin-top:.5rem">Copertina listino · A5</p></div>
+        <div class="foglio"><h2 style="font-size:1.8rem">Viso</h2><div style="display:grid;grid-template-columns:4.5rem 1fr;gap:.6rem;margin-top:1rem;font-size:.7rem"><b style="text-align:right;text-transform:uppercase">Pulizia viso</b><div style="border-left:2px solid var(--ink);padding-left:.6rem"><p style="display:flex;justify-content:space-between"><b>COMPLETA</b><span>€ 65</span></p><p style="display:flex;justify-content:space-between;margin-top:.5rem"><b>EXPRESS</b><span>€ 55</span></p></div></div><p class="muted" style="font-size:.8rem;margin-top:auto">Pagina interna listino · stampa di /trattamenti/</p></div>
+        <div class="foglio" style="background:var(--ink);color:var(--paper)"><Molecole seme={9} style="width:110%;left:-20%;top:20%;color:var(--paper);opacity:.14" /><p class="eyebrow" style="position:relative">Novità</p><p class="display" style="font-size:3rem;margin-top:1rem;position:relative">Più<br /><span style="color:#c9a264">liscia</span></p><p style="font-size:.8rem;margin-top:auto;position:relative">Volantino A5 · titolo “Più + aggettivo”, QR con <code style="background:#ffffff22">?da=volantino</code></p></div>
+        <div class="foglio"><p class="display" style="font-size:3.4rem;color:var(--ottone)">+</p><h2 style="font-size:1.6rem;margin-top:.5rem">Più silenzio, grazie</h2><p style="font-size:.85rem;margin-top:.75rem">Siamo in trattamento: suona e accomodati, arriviamo subito.</p><p class="muted" style="font-size:.8rem;margin-top:auto">Cartello in negozio · A5/A6: il +, un titolo, una frase.</p></div>
+      </div>
+    </section>
+
+    <section class="ds-sezione"><h3>Voce</h3>
+      <div class="prosa">
+        <p>Diamo del tu. Frasi corte, parole di tutti i giorni, niente superlativi. Diciamo cosa fa un trattamento e per chi è; non promettiamo risultati “definitivi” o “miracolosi”.</p>
+        <p>Sì: “Efficace, e senza dolore.” · No: “L’esperienza laser più rivoluzionaria di sempre!”</p>
+      </div>
+    </section>
+
+    <section class="ds-sezione"><h3>WhatsApp e QR</h3>
+      <div class="prosa" style="max-width:none">
+        <p>Ogni bottone apre WhatsApp ({site.whatsappLabel}) con un messaggio già scritto in base alla pagina. Sui materiali stampati usa un QR verso il sito con <code>?da=…</code>: la provenienza finisce in fondo al messaggio, così sai cosa funziona.</p>
+        <div class="chips">{provenienze.map((p) => <a class="chip" href={`/?da=${p}`}>?da={p}</a>)}</div>
+        <p class="muted">Esempio: QR del volantino → <code>{site.url}/trattamenti/laser/?da=volantino</code></p>
+      </div>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Wa from '../components/Wa.astro';
+import Molecole from '../components/Molecole.astro';
+import Visita from '../components/Visita.astro';
+import Logo from '../assets/logo.svg?raw';
+import { messaggi } from '../data/site';
+const valori = ['€ 30', '€ 50', '€ 70', '€ 100', 'Tibetan Sound Massage', 'Pulizia viso', 'Hot Stone Massage'];
+---
+<Base title="Gift card: regala un trattamento" description="Regala una gift card Donna Più: un importo libero o un trattamento a scelta tra viso, corpo, massaggi e rituali. Componila online e richiedila su WhatsApp." immagine="campane" waMsg={messaggi.gift}>
+  <section class="cima" style="padding-bottom:var(--section)">
+    <div class="wrap">
+      <p class="briciole"><a href="/">Home</a><span>/</span><span>Gift card</span></p>
+      <div class="split">
+        <div>
+          <p class="eyebrow">Regala</p>
+          <h1 style="margin-block:1rem 1.25rem">Regala tempo per sé</h1>
+          <p class="lead muted">Scegli un importo o un trattamento, scrivi per chi è e invia la richiesta: la prepariamo noi e la ritiri in negozio.</p>
+
+          <div style="margin-top:2.5rem">
+            <p class="etichetta" id="l-valore">1 · Cosa regali</p>
+            <div class="chips" role="group" aria-labelledby="l-valore">
+              {valori.map((v, i) => <button class="chip" type="button" data-gift-valore={v} aria-pressed={i === 1 ? 'true' : 'false'}>{v}</button>)}
+            </div>
+            <input class="campo" style="margin-top:0.75rem" type="text" placeholder="oppure scrivi tu: importo o trattamento" aria-label="Importo o trattamento a scelta" data-gift-campo="valore" maxlength="40" />
+          </div>
+          <div style="margin-top:1.75rem">
+            <label class="etichetta" for="gift-per">2 · Per chi è</label>
+            <input class="campo" id="gift-per" type="text" placeholder="Nome di chi la riceve" data-gift-campo="per" maxlength="30" autocomplete="off" />
+          </div>
+          <div class="azioni" style="margin-top:2rem">
+            <a class="btn" href="#" data-wa={messaggi.gift} data-gift-wa target="_blank" rel="noopener">Richiedi su WhatsApp</a>
+          </div>
+        </div>
+        <div style="display:grid;place-items:center;position:sticky;top:7rem">
+          <div class="gift" aria-hidden="true">
+            <Molecole seme={9} />
+            <div class="gift__logo" set:html={Logo} />
+            <p class="gift__valore">€ 50</p>
+            <p class="gift__per"><span data-gift-per>Per te</span><span>Gift card</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sabbia">
+    <div class="wrap">
+      <div class="testa"><p class="eyebrow">Come funziona</p><h2>Tre passi, zero pensieri</h2></div>
+      <div class="punti">
+        <div class="punto"><span class="punto__n">01</span><h3>Componi</h3><p class="muted">Importo libero o trattamento preciso: decidi tu quanto e cosa.</p></div>
+        <div class="punto"><span class="punto__n">02</span><h3>Richiedi</h3><p class="muted">Inviaci il messaggio già pronto su WhatsApp. Ti confermiamo e la prepariamo.</p></div>
+        <div class="punto"><span class="punto__n">03</span><h3>Ritira</h3><p class="muted">Passi in negozio, paghi e ritiri la gift card pronta da regalare.</p></div>
+      </div>
+      <div class="faq" style="margin-top:3rem;max-width:50rem">
+        <details><summary>Non so cosa scegliere: mi aiutate?</summary><p>Certo. Scrivici a chi è destinata e che budget hai: ti proponiamo noi due o tre idee.</p></details>
+        <details><summary>Chi la riceve può cambiare trattamento?</summary><p>Sì: se preferisce un trattamento diverso, il valore della gift card viene scalato da quello che sceglie.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <Visita msg={messaggi.gift} titolo="Passa a ritirarla" />
+</Base>
