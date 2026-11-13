@@ -127,4 +127,22 @@ function stato() {
   document.querySelectorAll('.orari tr').forEach((tr) => tr.toggleAttribute('data-oggi', +tr.dataset.g === g));
 }
 
-document.addEventListener('astro:page-load', () => { disegna(); gira(); stato(); gift(); });
+// Puntini sotto le strisce di foto: uno per foto, quello attivo segue lo scroll, il clic ci porta.
+function puntini() {
+  document.querySelectorAll('.striscia').forEach((s) => {
+    if (s.nextElementSibling?.classList.contains('puntini')) return;
+    const foto = [...s.children], box = document.createElement('div');
+    box.className = 'puntini'; box.setAttribute('aria-hidden', 'true'); // la striscia è già navigabile da tastiera
+    box.append(...foto.map((f) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.onclick = () => f.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); return b; }));
+    s.after(box);
+    const aggiorna = () => {
+      box.hidden = s.scrollWidth <= s.clientWidth + 1;
+      const c = s.scrollLeft + s.clientWidth / 2;
+      let i = 0; foto.forEach((f, k) => { if (Math.abs(f.offsetLeft + f.offsetWidth / 2 - c) < Math.abs(foto[i].offsetLeft + foto[i].offsetWidth / 2 - c)) i = k; });
+      [...box.children].forEach((b, k) => b.toggleAttribute('data-on', k === i));
+    };
+    s.addEventListener('scroll', aggiorna, { passive: true }); new ResizeObserver(aggiorna).observe(s);
+  });
+}
+
+document.addEventListener('astro:page-load', () => { disegna(); gira(); stato(); gift(); puntini(); });

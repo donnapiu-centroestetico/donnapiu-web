@@ -13,6 +13,9 @@ export const site = {
   instagram: 'https://www.instagram.com/donna_piu_centro_estetico',
   facebook: 'https://www.facebook.com/donnapiucentroesteticobaranzate',
   recensioni: 'https://share.google/PmSCXgsTJptcwC0FR',
+  ragioneSociale: "DONNA PIU' DI BOCCALATTE MONICA",
+  piva: '11899490962',
+  titolare: 'Monica Boccalatte',
   mappa: 'https://www.google.com/maps/search/?api=1&query=Donna+Pi%C3%B9+centro+estetico+Via+Conciliazione+1+Baranzate',
 };
 
@@ -55,9 +58,8 @@ export const recensioni = [
   { testo: 'Consigliato, super gentili e servizio ottimo.', autore: 'Federica' },
 ];
 
-// TODO(titolare): inserire nomi veri e una riga di presentazione per ciascuna.
 export const team = [
-  { nome: '', ruolo: 'Titolare', foto: 'titolare', bio: 'Guida Donna Più da oltre trent’anni: accoglie, ascolta e costruisce con te il percorso giusto.' },
-  { nome: '', ruolo: 'Estetista · viso e tecnologie', foto: 'operatrice-2', bio: 'Protocolli viso Comfort Zone, peeling e Face & Body 3.0.' },
-  { nome: '', ruolo: 'Estetista · laser e corpo', foto: 'operatrice', bio: 'Epilazione laser, trattamenti corpo e massaggi.' },
+  { nome: 'Monica Boccalatte', ruolo: 'Titolare', foto: 'titolare', bio: 'Guida Donna Più da oltre trent’anni: accoglie, ascolta e costruisce con te il percorso giusto.' },
+  { nome: 'Giada', ruolo: 'Estetista · viso e tecnologie', foto: 'operatrice-2', bio: 'Protocolli viso Comfort Zone, peeling e Face & Body 3.0.' },
+  { nome: 'Alessia', ruolo: 'Estetista · laser e corpo', foto: 'operatrice', bio: 'Epilazione laser, trattamenti corpo e massaggi.' },
 ];

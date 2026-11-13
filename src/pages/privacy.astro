@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
-<Base title="Privacy" noindex>
+<Base title="Privacy" description="Informativa privacy di Donna Più centro estetico: niente cookie di profilazione, nessun tracciamento, prenotazioni via WhatsApp.">
   <section class="section">
     <div class="wrap prosa">
       <h1 style="font-size:var(--t-h2)">Privacy</h1>
       <p>Questo sito è una vetrina: non ha moduli, non richiede registrazione, non usa cookie di profilazione né strumenti di tracciamento di terze parti.</p>
       <p>Per ricordare i trattamenti che aggiungi alla richiesta e da dove sei arrivata usiamo solo la memoria temporanea del tuo browser (sessionStorage): i dati restano sul tuo dispositivo e si cancellano chiudendo la scheda.</p>
       <p>Quando tocchi “Prenota su WhatsApp” si apre WhatsApp con un messaggio precompilato che puoi modificare prima di inviare. Da quel momento la conversazione è regolata dall’informativa di WhatsApp; noi usiamo il tuo numero solo per rispondere e gestire l’appuntamento.</p>
-      <p>Titolare del trattamento: Donna Più centro estetico, {site.indirizzo.via}, {site.indirizzo.cap} {site.indirizzo.citta} ({site.indirizzo.prov}). Tel. {site.telefono}.</p>
+      <p>Titolare del trattamento: {site.ragioneSociale} ({site.titolare}), {site.indirizzo.via}, {site.indirizzo.cap} {site.indirizzo.citta} ({site.indirizzo.prov}). P.IVA {site.piva}. Tel. {site.telefono}.</p>
     </div>
   </section>
 </Base>

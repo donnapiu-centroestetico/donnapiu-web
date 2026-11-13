@@ -50,7 +50,7 @@ const nastro = [...categorie.map((c) => c.nome), 'Sposa', 'Gift card'];
         {categorie.map((c, i) => (
           <a class="indice__riga" href={`/trattamenti/${c.slug}/`}>
             <span class="indice__num">{String(i + 1).padStart(2, '0')}</span>
-            <Foto nome={c.foto} alt="" sizes="17rem" />
+            <Foto nome={c.foto} alt="" sizes="(hover: hover) and (min-width: 900px) 17rem, 3.5rem" widths={[120, 360, 640]} />
             <span class="indice__nome">{c.nome}</span>
             <span class="indice__breve">{c.breve}</span>
             <span class="indice__info"><b>da {euro(prezzoMinimo(c))}</b>scopri →</span>
@@ -147,7 +147,7 @@ const nastro = [...categorie.map((c) => c.nome), 'Sposa', 'Gift card'];
         <p class="lead muted">Luci calde, cabine raccolte, il profumo degli oli essenziali. E tre persone che ti conoscono per nome.</p>
         <p style="margin-top:1.5rem"><a class="link" href="/team/">Conosci il team</a></p>
       </div>
-      <Foto nome="team" alt="Il team di Donna Più: la titolare con le due estetiste" class="r-largo" />
+      <Foto nome="team" alt="Il team di Donna Più: la titolare con le due estetiste" class="r-largo in-alto" />
     </div>
     <div class="striscia" tabindex="0" aria-label="Foto del centro">
       <Foto nome="reception-2" alt="La reception di Donna Più" class="r-largo largo" />

@@ -1,9 +1,7 @@
 ---
-import '@fontsource/pt-sans-narrow/latin-400.css';
-import '@fontsource/pt-sans-narrow/latin-700.css';
 import '../styles/global.css';
-import fontBold from '@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-700-normal.woff2?url';
-import fontRegular from '@fontsource/pt-sans-narrow/files/pt-sans-narrow-latin-400-normal.woff2?url';
+import fontBold from '../assets/fonts/pt-sans-narrow-700.woff2?url';
+import fontRegular from '../assets/fonts/pt-sans-narrow-400.woff2?url';
 import { ClientRouter } from 'astro:transitions';
 import { getImage } from 'astro:assets';
 import { site, orari, messaggi } from '../data/site';
@@ -18,8 +16,12 @@ interface Props { title: string; description?: string; immagine?: string; noinde
 const { title, description = site.descrizione, immagine = 'viso-massaggio', noindex = false, waMsg = messaggi.generico, schema = [] } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, site.url).href;
-const og = await getImage({ src: foto(immagine), width: 1200, height: 630, format: 'jpg', quality: 75 });
-const titolo = path === '/' ? title : `${title} | Donna Più, Baranzate`;
+// Anteprima social a 1.91:1 (formato di Facebook/WhatsApp/LinkedIn): fit cover ritaglia le foto verticali.
+// Astro non ingrandisce, quindi la larghezza è al massimo quella della foto originale.
+const ogSrc = foto(immagine);
+const ogW = Math.min(1200, ogSrc.width), ogH = Math.round(ogW / 1.905);
+const og = await getImage({ src: ogSrc, width: ogW, height: ogH, fit: 'cover', position: 'attention', format: 'jpg', quality: 80 });
+const titolo = path === '/' ? title : `${title} | Donna Più${title.includes('Baranzate') ? '' : ', Baranzate'}`;
 const voci = [
   { href: '/trattamenti/', label: 'Trattamenti' },
   { href: '/sposa/', label: 'Sposa' },
@@ -35,6 +37,10 @@ const salone = {
   url: site.url,
   image: new URL(og.src, site.url).href,
   logo: `${site.url}/logo.svg`,
+  legalName: site.ragioneSociale,
+  vatID: `IT${site.piva}`,
+  founder: { '@type': 'Person', name: site.titolare },
+  hasMap: site.mappa,
   telephone: '+39023561007',
   priceRange: '€€',
   address: { '@type': 'PostalAddress', streetAddress: site.indirizzo.via, postalCode: site.indirizzo.cap, addressLocality: site.indirizzo.citta, addressRegion: site.indirizzo.prov, addressCountry: 'IT' },
@@ -52,6 +58,8 @@ const salone = {
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={fontBold} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontRegular} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#fbfaf8" />
@@ -62,6 +70,10 @@ const salone = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(og.src, site.url).href} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(ogW)} />
+    <meta property="og:image:height" content={String(ogH)} />
+    <meta property="og:image:alt" content="Donna Più centro estetico, Baranzate" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {[salone, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
@@ -69,7 +81,7 @@ const salone = {
   </head>
   <body>
     <a class="sr-only" href="#contenuto">Vai al contenuto</a>
-    <header class="header">
+    <header class="header" transition:name="header" transition:animate="none">
       <div class="wrap header__in">
         <a class="logo" href="/" aria-label="Donna Più centro estetico, home" set:html={Logo} />
         <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"></button>
@@ -115,13 +127,13 @@ const salone = {
           </div>
         </div>
         <div class="footer__fine">
-          <span>© {new Date().getFullYear()} Donna Più centro estetico · {site.indirizzo.via}, {site.indirizzo.citta}</span>
+          <span>© {new Date().getFullYear()} {site.ragioneSociale} · {site.indirizzo.via}, {site.indirizzo.cap} {site.indirizzo.citta} ({site.indirizzo.prov}) · P.IVA {site.piva}</span>
           <a href="/privacy/">Privacy</a>
         </div>
       </div>
     </footer>
 
-    <div class="dock no-print" data-n="0">
+    <div class="dock no-print" data-n="0" transition:name="dock" transition:animate="none">
       <div class="dock__info" aria-live="polite"><b></b><span></span></div>
       <button class="dock__svuota" type="button" aria-label="Svuota la richiesta">×</button>
       <a class="dock__wa" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waMsg)}`} data-wa={waMsg} data-dock target="_blank" rel="noopener"><IconaWa />Prenota</a>

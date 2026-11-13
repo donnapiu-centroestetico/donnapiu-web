@@ -1,10 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import { foto } from '../data/foto';
-interface Props { nome: string; alt: string; class?: string; sizes?: string; priorita?: boolean; }
-const { nome, alt, class: cls = '', sizes = '(min-width: 900px) 45vw, 92vw', priorita = false } = Astro.props;
+interface Props { nome: string; alt: string; class?: string; sizes?: string; priorita?: boolean; widths?: number[]; }
+const { nome, alt, class: cls = '', priorita = false, widths = [360, 480, 720, 960, 1400] } = Astro.props;
+// .largo nelle strisce orizzontali è largo al massimo 38rem
+const sizes = Astro.props.sizes ?? (/(^|\s)largo(\s|$)/.test(cls) ? '(min-width: 700px) 38rem, 88vw' : '(min-width: 900px) 45vw, 92vw');
 ---
 <div class={`foto ${cls}`}>
-  <Image src={foto(nome)} alt={alt} widths={[360, 640, 960, 1400]} sizes={sizes} quality={68}
+  <Image src={foto(nome)} alt={alt} widths={widths} sizes={sizes} quality={60}
     loading={priorita ? 'eager' : 'lazy'} fetchpriority={priorita ? 'high' : 'auto'} decoding="async" />
 </div>

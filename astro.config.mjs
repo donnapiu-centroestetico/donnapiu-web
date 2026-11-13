@@ -6,5 +6,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://donnapiubaranzate.com',
   trailingSlash: 'always',
+  build: { inlineStylesheets: 'always' }, // niente CSS bloccante: ~6 KB gzip per pagina
   integrations: [sitemap({ filter: (p) => !p.includes('/design-system/') })],
 });

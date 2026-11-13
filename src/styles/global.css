@@ -1,3 +1,7 @@
+/* PT Sans Narrow ridotto ai caratteri latini, senza hinting (~10 KB a peso). Rigenerare con pyftsubset da @fontsource se servono altri glifi. */
+@font-face { font-family: 'PT Sans Narrow'; font-weight: 400; font-display: swap; src: url('../assets/fonts/pt-sans-narrow-400.woff2') format('woff2'); }
+@font-face { font-family: 'PT Sans Narrow'; font-weight: 700; font-display: swap; src: url('../assets/fonts/pt-sans-narrow-700.woff2') format('woff2'); }
+
 /* Donna Più — design system. Token qui sotto; riusabili per listino, volantini e cartelli (vedi /design-system/). */
 :root {
   --ink: #1d1d1b;
@@ -8,6 +12,7 @@
   --tortora: #a59c91; /* divise, asciugamani */
   --pietra: #6a635c; /* testo secondario */
   --ottone: #96733d; /* campane tibetane: unico accento */
+  --ottone-testo: #846431; /* ottone per testo piccolo: contrasto AA anche su sabbia */
   --font: 'PT Sans Narrow', 'Arial Narrow', 'Helvetica Neue Condensed', Arial, sans-serif;
   --t-display: clamp(4rem, 13.5vw, 12.5rem);
   --t-h1: clamp(3.25rem, 9vw, 8rem);
@@ -77,6 +82,7 @@ h3 { font-size: var(--t-h3); line-height: 1; letter-spacing: 0; }
   transition: background-color 0.45s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.45s cubic-bezier(0.25, 0.1, 0.25, 1), border-color 0.45s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.3s ease;
 }
 @media (hover: hover) { .btn:hover { background-color: var(--bg2); border-color: var(--bd2); } }
+.btn[data-wa] { transition-duration: 0.18s; }
 @media (hover: hover) { .btn[data-wa]:hover { background-color: #1a7d4a; border-color: #1a7d4a; color: var(--paper); } }
 .btn:active { transform: scale(0.985); }
 .btn svg { width: 1.25em; height: 1.25em; flex: none; }
@@ -112,6 +118,7 @@ h3 { font-size: var(--t-h3); line-height: 1; letter-spacing: 0; }
 
 /* Foto */
 .foto { overflow: hidden; border-radius: var(--radius); background: var(--sabbia); }
+.foto.in-alto img { object-position: 50% 30%; }
 .foto img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); }
 a:hover > .foto img, .foto:hover img { scale: 1.04; }
 .r-ritratto { aspect-ratio: 4 / 5; } .r-quadro { aspect-ratio: 1; } .r-largo { aspect-ratio: 3 / 2; } .r-alto { aspect-ratio: 2 / 3; }
@@ -195,6 +202,8 @@ a:hover > .foto img, .foto:hover img { scale: 1.04; }
 .dock { position: fixed; z-index: 60; right: var(--gutter); bottom: max(1rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 0.75rem; background: var(--ink); color: var(--paper); border-radius: 99px; padding: 0.4rem; box-shadow: 0 10px 30px -8px #1d1d1b66; transition: translate 0.4s var(--ease); }
 .dock__wa { display: inline-flex; align-items: center; gap: 0.6em; min-height: 3rem; padding: 0 1.3em 0 1em; border-radius: 99px; background: var(--paper); color: var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 1rem; text-decoration: none; }
 .dock__wa svg { width: 1.4em; height: 1.4em; color: #1f8f55; }
+.dock__wa, .dock__wa svg { transition: background-color 0.18s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.18s cubic-bezier(0.25, 0.1, 0.25, 1); }
+@media (hover: hover) { .dock__wa:hover { background: #1a7d4a; color: var(--paper); } .dock__wa:hover svg { color: var(--paper); } }
 .dock__info { display: none; padding-left: 1rem; font-size: 1rem; line-height: 1.15; }
 .dock__info b { display: block; }
 .dock__svuota { display: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--paper); font-size: 1.5rem; line-height: 1; }
@@ -235,6 +244,10 @@ a:hover > .foto img, .foto:hover img { scale: 1.04; }
 .striscia::-webkit-scrollbar { display: none; }
 .striscia > * { flex: none; width: min(78vw, 24rem); scroll-snap-align: center; }
 .striscia > .largo { width: min(88vw, 38rem); }
+.puntini { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.5rem; }
+.puntini[hidden] { display: none; }
+.puntini button { width: 0.5rem; height: 0.5rem; padding: 0; border: 0; border-radius: 99px; background: var(--linea); cursor: pointer; transition: width 0.35s var(--ease), background-color 0.35s var(--ease); }
+.puntini button[data-on] { width: 1.75rem; background: var(--ink); }
 
 /* Orari */
 .orari { width: 100%; border-collapse: collapse; }
@@ -279,7 +292,7 @@ a:hover > .foto img, .foto:hover img { scale: 1.04; }
 .tappa::before { content: ''; position: absolute; left: -0.55rem; top: 0.2rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); transition: background 0.3s; }
 .tappa:hover::before { background: var(--ink); }
 .tappa:last-child { padding-bottom: 0; }
-.tappa__quando { font-size: var(--t-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ottone); }
+.tappa__quando { font-size: var(--t-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ottone-testo); }
 .tappa h3 { margin-block: 0.4rem 0.5rem; }
 
 /* Gift card */
@@ -293,7 +306,7 @@ a:hover > .foto img, .foto:hover img { scale: 1.04; }
 .squadra { display: grid; gap: 1rem; }
 @media (min-width: 800px) { .squadra { grid-template-columns: repeat(3, 1fr); } }
 .persona h3 { margin-top: 1rem; }
-.persona .ruolo { font-size: var(--t-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ottone); margin-block: 0.35rem 0.5rem; }
+.persona .ruolo { font-size: var(--t-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ottone-testo); margin-block: 0.35rem 0.5rem; }
 
 /* Footer */
 .footer { background: var(--ink); color: var(--paper); padding-block: clamp(3rem, 7vw, 6rem) 7rem; position: relative; overflow: clip; }

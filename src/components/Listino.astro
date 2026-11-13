@@ -20,20 +20,17 @@ const { cat } = Astro.props;
               {v.desc && <p class="voce__desc">{v.desc}</p>}
             </div>
             <div class="voce__azioni">
-              <button class="scelta" type="button" aria-pressed="false" data-id={id} data-nome={v.nome} data-prezzo={prezzo(v)} data-euro={v.unita ? 0 : v.prezzo ?? 0}
-                aria-label={`${v.nome}, ${prezzo(v)}: aggiungi alla richiesta`}>
-                <span>{v.pack && <small>singola </small>}{prezzo(v)}</span><i></i>
+              <button class="scelta" type="button" aria-pressed="false" data-id={id} data-nome={v.nome} data-prezzo={prezzo(v)} data-euro={v.unita ? 0 : v.prezzo ?? 0}>
+                <span class="sr-only">{v.nome}, </span><span>{v.pack && <small>singola </small>}{prezzo(v)}</span><span class="sr-only">, aggiungi alla richiesta</span><i></i>
               </button>
               {v.express && (
-                <button class="scelta" type="button" aria-pressed="false" data-id={`${id}-express`} data-nome={`${v.nome} express`} data-prezzo={euro(v.express)} data-euro={v.express}
-                  aria-label={`${v.nome} express, ${euro(v.express)}: aggiungi alla richiesta`}>
-                  <span><small>express </small>{euro(v.express)}</span><i></i>
+                <button class="scelta" type="button" aria-pressed="false" data-id={`${id}-express`} data-nome={`${v.nome} express`} data-prezzo={euro(v.express)} data-euro={v.express}>
+                  <span class="sr-only">{v.nome}, </span><span><small>express </small>{euro(v.express)}</span><span class="sr-only">, aggiungi alla richiesta</span><i></i>
                 </button>
               )}
               {v.pack && (
-                <button class="scelta" type="button" aria-pressed="false" data-id={`${id}-x${v.pack.n}`} data-nome={`${v.nome}, ${v.pack.n} sedute`} data-prezzo={euro(v.pack.prezzo)} data-euro={v.pack.prezzo}
-                  aria-label={`${v.nome}, ${v.pack.n} sedute, ${euro(v.pack.prezzo)}: aggiungi alla richiesta`}>
-                  <span><small>{v.pack.n} sedute </small>{euro(v.pack.prezzo)}</span><i></i>
+                <button class="scelta" type="button" aria-pressed="false" data-id={`${id}-x${v.pack.n}`} data-nome={`${v.nome}, ${v.pack.n} sedute`} data-prezzo={euro(v.pack.prezzo)} data-euro={v.pack.prezzo}>
+                  <span class="sr-only">{v.nome}, </span><span><small>{v.pack.n} sedute </small>{euro(v.pack.prezzo)}</span><span class="sr-only">, aggiungi alla richiesta</span><i></i>
                 </button>
               )}
             </div>

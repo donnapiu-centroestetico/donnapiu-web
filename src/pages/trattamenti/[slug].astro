@@ -40,6 +40,7 @@ const schema = [
     <div class="wrap split" style="align-items:start">
       <div class="prosa" style="font-size:clamp(1.2rem,1.6vw,1.375rem)">{cat.intro.map((p) => <p>{p}</p>)}</div>
       <div class="punti" style="grid-template-columns:1fr">
+        <h2 class="sr-only">In breve</h2>
         {cat.punti.map((p, i) => (
           <div class="punto" style={`padding-left:0;border-left:0;${i < cat.punti.length - 1 ? 'border-bottom:1px solid var(--linea)' : ''}`}><h3>{p.titolo}</h3><p class="muted">{p.testo}</p></div>
         ))}
