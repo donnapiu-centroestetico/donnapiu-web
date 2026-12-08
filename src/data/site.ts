@@ -2,12 +2,13 @@
 export const site = {
   nome: 'Donna Più',
   payoff: 'centro estetico',
-  url: 'https://donnapiubaranzate.com',
+  url: 'https://donnapiucentroestetico.com',
   descrizione:
     'Centro estetico a Baranzate (MI), partner Comfort Zone: trattamenti viso e corpo, epilazione laser, massaggi, rituali, trucco sposa e gift card. Prenota su WhatsApp.',
   indirizzo: { via: 'Via Conciliazione, 1', cap: '20021', citta: 'Baranzate', prov: 'MI' },
   telefono: '02 356 1007',
   telefonoHref: 'tel:+39023561007',
+  email: 'donnapiu.donna@gmail.com',
   whatsapp: '393894462994',
   whatsappLabel: '389 446 2994',
   instagram: 'https://www.instagram.com/donna_piu_centro_estetico',

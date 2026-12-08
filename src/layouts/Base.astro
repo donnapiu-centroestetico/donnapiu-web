@@ -4,7 +4,7 @@ import fontBold from '../assets/fonts/pt-sans-narrow-700.woff2?url';
 import fontRegular from '../assets/fonts/pt-sans-narrow-400.woff2?url';
 import { ClientRouter } from 'astro:transitions';
 import { getImage } from 'astro:assets';
-import { site, orari, messaggi } from '../data/site';
+import { site, orari, messaggi, team } from '../data/site';
 import { categorie } from '../data/trattamenti';
 import { foto } from '../data/foto';
 import Logo from '../assets/logo.svg?raw';
@@ -29,11 +29,14 @@ const voci = [
   { href: '/team/', label: 'Chi siamo' },
   { href: '/contatti/', label: 'Contatti' },
 ];
+// Varianti con cui la gente scrive il nome: "donnapiu" tutto attaccato, senza accento, con il comune.
+const varianti = ['Donnapiù', 'Donnapiu', 'Donna Piu', 'Donna Più Baranzate', 'Donna Più centro estetico Baranzate'];
 const salone = {
   '@context': 'https://schema.org',
   '@type': 'BeautySalon',
   '@id': `${site.url}/#salone`,
   name: 'Donna Più centro estetico',
+  alternateName: varianti,
   url: site.url,
   image: new URL(og.src, site.url).href,
   logo: `${site.url}/logo.svg`,
@@ -42,11 +45,23 @@ const salone = {
   founder: { '@type': 'Person', name: site.titolare },
   hasMap: site.mappa,
   telephone: '+39023561007',
+  email: site.email,
   priceRange: '€€',
   address: { '@type': 'PostalAddress', streetAddress: site.indirizzo.via, postalCode: site.indirizzo.cap, addressLocality: site.indirizzo.citta, addressRegion: site.indirizzo.prov, addressCountry: 'IT' },
   openingHoursSpecification: orari.filter((o) => o.apre).map((o) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: o.schema, opens: o.apre, closes: o.chiude })),
   sameAs: [site.instagram, site.facebook],
+  currenciesAccepted: 'EUR',
+  paymentAccepted: 'Contanti, carta di credito, bancomat, bonifico',
+  // Comuni da cui arrivano i clienti: aiuta le ricerche "centro estetico + comune vicino".
+  areaServed: ['Baranzate', 'Bollate', 'Novate Milanese', 'Rho', 'Arese', 'Pero', 'Milano'].map((name) => ({ '@type': 'City', name })),
+  employee: team.map((p) => ({ '@type': 'Person', name: p.nome, jobTitle: p.ruolo })),
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Trattamenti', itemListElement: categorie.map((c) => ({ '@type': 'OfferCatalog', name: c.nome, url: `${site.url}/trattamenti/${c.slug}/` })) },
 };
+// Nome del sito nei risultati Google ("Donna Più" invece del dominio).
+const sito = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#sito`, name: site.nome, alternateName: ['Donna Più centro estetico', ...varianti], url: `${site.url}/`, inLanguage: 'it-IT', publisher: { '@id': `${site.url}/#salone` } };
+// Briciole per le pagine di primo livello; le categorie passano le proprie tramite schema.
+const segmenti = path.split('/').filter(Boolean);
+const briciole = segmenti.length === 1 && !noindex && [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], [voci.find((v) => v.href === path)?.label ?? title, path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + p })) }];
 ---
 <!doctype html>
 <html lang="it">
@@ -76,7 +91,7 @@ const salone = {
     <meta property="og:image:alt" content="Donna Più centro estetico, Baranzate" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {[salone, ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    {[salone, ...(path === '/' ? [sito] : []), ...(briciole || []), ...schema].map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <ClientRouter />
   </head>
   <body>
@@ -121,6 +136,7 @@ const salone = {
             <ul>
               <li><a href={site.mappa} target="_blank" rel="noopener">{site.indirizzo.via}<br />{site.indirizzo.cap} {site.indirizzo.citta} ({site.indirizzo.prov})</a></li>
               <li><a href={site.telefonoHref}>Tel. {site.telefono}</a></li>
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
               <li><Wa msg={waMsg} class="" icona={false}>WhatsApp {site.whatsappLabel}</Wa></li>
               <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={site.facebook} target="_blank" rel="noopener">Facebook</a></li>
             </ul>

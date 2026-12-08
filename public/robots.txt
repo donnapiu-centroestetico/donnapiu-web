@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /design-system/
 
-Sitemap: https://donnapiubaranzate.com/sitemap-index.xml
+Sitemap: https://donnapiucentroestetico.com/sitemap-index.xml
