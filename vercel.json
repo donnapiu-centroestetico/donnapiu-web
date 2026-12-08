@@ -1,0 +1,11 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.donnapiucentroestetico.com" }],
+      "destination": "https://donnapiucentroestetico.com/:path*",
+      "permanent": true
+    }
+  ]
+}
