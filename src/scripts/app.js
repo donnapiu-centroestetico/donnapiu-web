@@ -81,6 +81,8 @@ function gira() {
   parole.forEach((p) => { p.innerHTML = [...p.textContent].map((c) => `<span>${c}</span>`).join(''); });
   let i = 0;
   const cambia = () => {
+    // A scheda nascosta le animazioni sono ferme ma il timer no: senza questo le uscite in sospeso, al rientro, spengono la parola appena tornata attiva.
+    if (document.hidden) { giro = setTimeout(cambia, 4200); return; }
     const via = parole[i], on = parole[(i = (i + 1) % parole.length)];
     via.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${ESCE.salita})` }],
       { duration: ESCE.durata, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' })

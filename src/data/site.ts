@@ -60,6 +60,6 @@ export const recensioni = [
 
 export const team = [
   { nome: 'Monica Boccalatte', ruolo: 'Titolare', foto: 'titolare', bio: 'Guida Donna Più da oltre trent’anni: accoglie, ascolta e costruisce con te il percorso giusto.' },
-  { nome: 'Giada', ruolo: 'Estetista · viso e tecnologie', foto: 'operatrice-2', bio: 'Protocolli viso Comfort Zone, peeling e Face & Body 3.0.' },
-  { nome: 'Alessia', ruolo: 'Estetista · laser e corpo', foto: 'operatrice', bio: 'Epilazione laser, trattamenti corpo e massaggi.' },
+  { nome: 'Giada', ruolo: 'Estetista', foto: 'operatrice-2', bio: 'Protocolli viso/corpo Comfort Zone, tecnologie, epilazione, manicure e pedicure.' },
+  { nome: 'Alessia', ruolo: 'Estetista', foto: 'operatrice', bio: 'Protocolli viso/corpo Comfort Zone, tecnologie, epilazione, manicure e pedicure. Tecnica nail, extension, ciglia e sopracciglia.' },
 ];
